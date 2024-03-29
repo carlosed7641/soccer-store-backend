@@ -1,0 +1,48 @@
+import express from 'express'
+import { categories } from '../routes'
+import { dbConnection } from '../database/config'
+
+interface Paths {
+    [key: string]: string
+}
+
+export class Server {
+
+    private app: express.Application
+    private port: number
+    private paths: Paths
+
+    constructor() {
+        this.app = express()
+        this.port = Number(process.env.PORT) 
+
+        this.paths = {
+            categories: '/categories'
+        }
+
+        this.middlewares()
+
+        this.connectDB()
+
+        this.routes()
+
+    }
+
+    private async connectDB() {
+        await dbConnection()
+    }
+
+    private middlewares() {
+        // Parse the body of the request
+        this.app.use(express.json())
+    }
+
+    private routes() {
+        this.app.use(this.paths.categories, categories)
+    }
+    listen() {
+        this.app.listen(this.port, () => {
+            console.log(`Server running on port http://localhost:${this.port}`)
+        })
+    }
+}
