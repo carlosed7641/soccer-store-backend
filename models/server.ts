@@ -1,6 +1,7 @@
 import express from 'express'
 import { categories, subcategories } from '../routes'
 import { dbConnection } from '../database/config'
+import cors from 'cors'
 
 interface Paths {
     [key: string]: string
@@ -35,6 +36,9 @@ export class Server {
     }
 
     private middlewares() {
+        // CORS
+        this.app.use(cors())
+
         // Parse the body of the request
         this.app.use(express.json())
     }
