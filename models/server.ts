@@ -1,5 +1,5 @@
 import express from 'express'
-import { categories } from '../routes'
+import { categories, subcategories } from '../routes'
 import { dbConnection } from '../database/config'
 
 interface Paths {
@@ -17,7 +17,9 @@ export class Server {
         this.port = Number(process.env.PORT) 
 
         this.paths = {
-            categories: '/categories'
+            categories: '/categories',
+            subcategories: '/subcategories',
+
         }
 
         this.middlewares()
@@ -39,6 +41,7 @@ export class Server {
 
     private routes() {
         this.app.use(this.paths.categories, categories)
+        this.app.use(this.paths.subcategories, subcategories)
     }
     listen() {
         this.app.listen(this.port, () => {
