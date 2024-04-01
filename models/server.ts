@@ -1,5 +1,5 @@
 import express from 'express'
-import { categories, subcategories } from '../routes'
+import { categories, products, subcategories } from '../routes'
 import { dbConnection } from '../database/config'
 import cors from 'cors'
 
@@ -20,7 +20,7 @@ export class Server {
         this.paths = {
             categories: '/categories',
             subcategories: '/subcategories',
-
+            products: '/products'
         }
 
         this.middlewares()
@@ -46,6 +46,7 @@ export class Server {
     private routes() {
         this.app.use(this.paths.categories, categories)
         this.app.use(this.paths.subcategories, subcategories)
+        this.app.use(this.paths.products, products)
     }
     listen() {
         this.app.listen(this.port, () => {
