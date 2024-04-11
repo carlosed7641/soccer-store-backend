@@ -41,12 +41,17 @@ const ProductSchema = new Schema({
     description: {
         type: String,
         default: null
+    },
+    productId: {
+        type: String,
+        required: true,
+        unique: true
     }
 })
 
 ProductSchema.methods.toJSON = function () {
-    const { __v, _id,  ...product } = this.toObject()
-    
+    const { __v, _id, ...product } = this.toObject()
+
     product.id = _id
 
     return product

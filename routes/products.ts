@@ -3,6 +3,7 @@ import { createProduct, deleteProduct, getProductById, getProducts, updateProduc
 import { validateFields } from '../middlewares'
 import { check } from 'express-validator'
 import { existProductById, existSubcategoryById } from '../helpers'
+import { productSearchController } from '../controllers/productSearch'
 
 export const products = Router()
 
@@ -14,6 +15,8 @@ products.get('/:id', [
     validateFields
 ], getProductById)
 
+products.get('/search/:collection/:term', productSearchController)
+
 products.post('/', [
     check('name', 'Name is required').not().isEmpty(),
     check('subcategory', 'Subcategory is required').not().isEmpty(),
@@ -24,6 +27,7 @@ products.post('/', [
     check('sellingPrice', 'Selling price is required').not().isEmpty(),
     check('listPrice', 'List price is required').not().isEmpty(),
     check('stock', 'Stock is required').not().isEmpty(),
+    check('productId', 'Product ID is required').not().isEmpty(),
     validateFields
 ], createProduct)
 
