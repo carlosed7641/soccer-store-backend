@@ -1,4 +1,5 @@
 import Category from '../models/category'
+import Collection from '../models/collection'
 import Product from '../models/product'
 import Subcategory from '../models/subcategory'
 
@@ -22,4 +23,12 @@ export const existProductById = async (id: string) => {
     const product = await Product.findById(id)
 
     if (!product) throw new Error(`The product with id ${id} does not exist`)
+}
+
+export const existCollectionById = async (id: string) => {
+
+    const collection = await Collection.findById(id)
+
+    if (!collection) throw new Error(`The collection with id ${id} does not exist`)
+
 }
