@@ -2,6 +2,7 @@ import Category from '../models/category'
 import Collection from '../models/collection'
 import Product from '../models/product'
 import Subcategory from '../models/subcategory'
+import MainBanner from '../models/mainBanner'
 
 export const existCategoryById = async (id: string) => {
 
@@ -31,4 +32,11 @@ export const existCollectionById = async (id: string) => {
 
     if (!collection) throw new Error(`The collection with id ${id} does not exist`)
 
+}
+
+export const existMainBannerById = async (id: string) => {
+
+    const mainBanner = await MainBanner.findById(id)
+
+    if (!mainBanner) throw new Error(`The main banner with id ${id} does not exist`)
 }

@@ -42,8 +42,6 @@ const searchByCategory = async (term: string, res: Response) => {
 
     const subcategoryIds = subcategories.map(sub => sub._id)
 
-    console.log(subcategoryIds)
-
     const query = { subcategory: { $in: subcategoryIds}, status: true }
 
     try {
