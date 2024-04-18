@@ -4,6 +4,7 @@ import Product from '../models/product'
 import Subcategory from '../models/subcategory'
 import MainBanner from '../models/mainBanner'
 import SecondaryBanner from '../models/secondaryBanner'
+import FeaturedBrand from '../models/featuredBrand'
 
 export const existCategoryById = async (id: string) => {
 
@@ -47,4 +48,12 @@ export const existSecondaryBannerById = async (id: string) => {
     const secondaryBanner = await SecondaryBanner.findById(id)
 
     if (!secondaryBanner) throw new Error(`The secondary banner with id ${id} does not exist`)
+}
+
+export const existFeaturedBrandById = async (id: string) => {
+
+    const featuredBrand = await FeaturedBrand.findById(id)
+
+    if (!featuredBrand) throw new Error(`The featured brand with id ${id} does not exist`)
+
 }
