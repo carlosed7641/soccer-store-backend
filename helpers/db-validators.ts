@@ -6,6 +6,7 @@ import MainBanner from '../models/mainBanner'
 import SecondaryBanner from '../models/secondaryBanner'
 import FeaturedBrand from '../models/featuredBrand'
 import PaymentMethod from '../models/paymentMethod'
+import Order from '../models/order'
 
 export const existCategoryById = async (id: string) => {
 
@@ -64,4 +65,11 @@ export const existPaymentMethodById = async (id: string) => {
     const paymentMethod = await PaymentMethod.findById(id)
 
     if (!paymentMethod) throw new Error(`The payment method with id ${id} does not exist`)
+}
+
+export const existOrderById = async (id: string) => {
+
+    const order = await Order.findById(id)
+
+    if (!order) throw new Error(`The order with id ${id} does not exist`)
 }

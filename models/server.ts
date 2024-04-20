@@ -1,5 +1,5 @@
 import express from 'express'
-import { categories, collections, featuredBrands, mainBanners, products, secondaryBanners, subcategories, paymentMethods } from '../routes'
+import { categories, collections, featuredBrands, mainBanners, products, secondaryBanners, subcategories, paymentMethods, orders } from '../routes'
 import { dbConnection } from '../database/config'
 import cors from 'cors'
 
@@ -25,7 +25,8 @@ export class Server {
             mainBanners: '/main-banners',
             secondaryBanners: '/secondary-banners',
             featuredBrands: '/featured-brands',
-            paymentMethods: '/payment-methods'
+            paymentMethods: '/payment-methods',
+            orders: '/orders'
         }
 
         this.middlewares()
@@ -57,6 +58,7 @@ export class Server {
         this.app.use(this.paths.secondaryBanners, secondaryBanners)
         this.app.use(this.paths.featuredBrands, featuredBrands)
         this.app.use(this.paths.paymentMethods, paymentMethods)
+        this.app.use(this.paths.orders, orders)
     }
     listen() {
         this.app.listen(this.port, () => {
