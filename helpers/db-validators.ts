@@ -73,3 +73,9 @@ export const existOrderById = async (id: string) => {
 
     if (!order) throw new Error(`The order with id ${id} does not exist`)
 }
+
+export const allowedCollections = (collection: string, collections: string[]) => {
+    const included = collections.includes(collection)
+    if (!included) throw new Error(`The collection ${collection} is not allowed, ${collections} are allowed`)
+    return true
+}

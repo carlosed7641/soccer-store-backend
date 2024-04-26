@@ -1,7 +1,8 @@
 import express from 'express'
-import { categories, collections, featuredBrands, mainBanners, products, secondaryBanners, subcategories, paymentMethods, orders } from '../routes'
+import { categories, collections, featuredBrands, mainBanners, products, secondaryBanners, subcategories, paymentMethods, orders, uploads } from '../routes'
 import { dbConnection } from '../database/config'
 import cors from 'cors'
+import fileUpload from 'express-fileupload'
 
 interface Paths {
     [key: string]: string
@@ -15,7 +16,7 @@ export class Server {
 
     constructor() {
         this.app = express()
-        this.port = Number(process.env.PORT) 
+        this.port = Number(process.env.PORT)
 
         this.paths = {
             categories: '/categories',
@@ -26,7 +27,8 @@ export class Server {
             secondaryBanners: '/secondary-banners',
             featuredBrands: '/featured-brands',
             paymentMethods: '/payment-methods',
-            orders: '/orders'
+            orders: '/orders',
+            uploads: '/uploads'
         }
 
         this.middlewares()
@@ -47,6 +49,13 @@ export class Server {
 
         // Parse the body of the request
         this.app.use(express.json())
+
+        // FileUploads
+        this.app.use(fileUpload({
+            useTempFiles: true,
+            tempFileDir: '/tmp/',
+            createParentPath: true
+        }))
     }
 
     private routes() {
@@ -59,6 +68,7 @@ export class Server {
         this.app.use(this.paths.featuredBrands, featuredBrands)
         this.app.use(this.paths.paymentMethods, paymentMethods)
         this.app.use(this.paths.orders, orders)
+        this.app.use(this.paths.uploads, uploads)
     }
     listen() {
         this.app.listen(this.port, () => {
